@@ -1,0 +1,17 @@
+services:
+  aquant:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: aquant
+    restart: always
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/app
+      - ./data:/data
+    environment:
+      - TZ=Asia/Shanghai
+      - DATA_PATH=/data
+    user: "1000:1000"
+
